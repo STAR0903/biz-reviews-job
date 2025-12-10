@@ -1,0 +1,8 @@
+kafka:
+  brokers:
+    - localhost:9092
+  topic: biz-review
+  group_id: biz-review-job
+elasticsearch:
+  addr: http://localhost:9200
+  index: biz-review

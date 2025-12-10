@@ -1,0 +1,19 @@
+syntax = "proto3";
+package kratos.api;
+
+option go_package = "review-job/internal/conf;conf";
+
+message Bootstrap {
+  Kafka kafka = 1;
+  Elasticsearch elasticsearch = 2;
+}
+
+message Kafka {
+  repeated string brokers = 1;
+  string topic = 2;
+  string group_id = 3;
+}
+message Elasticsearch {
+  string addr = 1;
+  string index = 2;
+}

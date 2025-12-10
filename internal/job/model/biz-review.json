@@ -1,0 +1,74 @@
+{
+  "settings": {
+    "analysis": {
+      "analyzer": {
+        "default": {
+          "type": "ik_max_word"
+        }
+      }
+    }
+  },
+  "mappings": {
+    "properties": {
+      "review_id": { "type": "long" },
+      "order_id": { "type": "long" },
+      "sku_id": { "type": "long" },
+      "spu_id": { "type": "long" },
+      "store_id": { "type": "long" },
+      "user_id": { "type": "long" },
+      "content": {
+        "type": "text",
+        "fields": {
+          "keyword": {
+            "type": "keyword",
+            "ignore_above": 256
+          }
+        }
+      },
+      "tags": { "type": "keyword" },
+      "score": { "type": "byte" },
+      "service_score": { "type": "byte" },
+      "express_score": { "type": "byte" },
+      "has_media": { "type": "boolean" },
+      "pic_info": { "type": "keyword" },
+      "video_info": { "type": "keyword" },
+      "status": { "type": "keyword" },
+      "op_reason": { "type": "keyword" },
+      "op_remarks": { "type": "text" },
+      "op_user": { "type": "keyword" },
+      "anonymous": { "type": "boolean" },
+      "has_reply": { "type": "boolean" },
+      "create_at": { "type": "date" },
+      "update_at": { "type": "date" },
+      "reply": {
+        "properties": {
+          "content": {
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
+          },
+          "has_media": { "type": "boolean" },
+          "pic_info": { "type": "keyword" },
+          "video_info": { "type": "keyword" },
+          "create_at": { "type": "date" }
+        }
+      },
+      "appeal": {
+        "properties": {
+          "status": { "type": "keyword" },
+          "reason": { "type": "keyword" },
+          "content": { "type": "text" },
+          "has_media": { "type": "boolean" },
+          "pic_info": { "type": "keyword" },
+          "video_info": { "type": "keyword" },
+          "op_remarks": { "type": "text" },
+          "op_user": { "type": "keyword" }
+        }
+      }
+    }
+  }
+}
